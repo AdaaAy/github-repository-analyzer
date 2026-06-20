@@ -1,0 +1,31 @@
+"use client";
+
+import { getFileIcon } from "@/lib/utils";
+
+interface FileTreeProps {
+  selectedFiles: string[];
+}
+
+export default function FileTree({ selectedFiles }: FileTreeProps) {
+  if (selectedFiles.length === 0) return null;
+
+  return (
+    <div className="file-tree-panel">
+      <div className="file-tree-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Analiz Edilen Dosyalar</span>
+        <span className="file-count-badge">{selectedFiles.length}</span>
+      </div>
+      <ul className="file-list" role="list">
+        {selectedFiles.map((file) => (
+          <li key={file} className="file-item" title={file}>
+            <span className="file-icon">{getFileIcon(file)}</span>
+            <span className="file-path">{file}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
